@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "kdrtracker",
+  "version": "${version}",
+  "name": "Clan KDR Tracker",
+  "description": "Tracks KDR of your own clan members during clan wars (Stray PvP).",
+  "authors": ["you"],
+  "environment": "client",
+  "entrypoints": { "client": ["dev.kdrtracker.KdrMod"] },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": ">=26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
