@@ -1,6 +1,6 @@
 package dev.kdrtracker;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -36,30 +36,30 @@ public final class KdrScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         int left = this.width / 2 - PANEL_W / 2;
         int top = this.height / 2 - PANEL_H / 2;
         g.fill(left - 6, top - 6, left + PANEL_W + 6, top + PANEL_H + 6, 0xC0000000);
-        super.render(g, mouseX, mouseY, partialTick); // buttons
+        super.extractRenderState(g, mouseX, mouseY, partialTick); // buttons
 
         int x = left + 4, y = top + 52;
         String status = (Tracker.active ? "§aWAR ACTIVE" : "§cWAR NOT ACTIVE")
                 + " §7| clan: §f" + (Tracker.myGuild == null ? "?" : Tracker.myGuild);
-        g.drawString(this.font, status, x, y, 0xFFFFFFFF, true);
+        g.text(this.font, status, x, y, 0xFFFFFFFF, true);
         y += 14;
 
         List<Tracker.Stat> rows = Tracker.myRows();
         switch (tab) {
             case 0 -> {
-                if (rows.isEmpty()) g.drawString(this.font, "§7No kills from your clan yet.", x, y, 0xFFFFFFFF, true);
+                if (rows.isEmpty()) g.text(this.font, "§7No kills from your clan yet.", x, y, 0xFFFFFFFF, true);
                 for (int i = 0; i < Math.min(12, rows.size()); i++) {
-                    g.drawString(this.font, Hud.leaderboardLine(i + 1, rows.get(i)), x, y, 0xFFFFFFFF, true);
+                    g.text(this.font, Hud.leaderboardLine(i + 1, rows.get(i)), x, y, 0xFFFFFFFF, true);
                     y += 11;
                 }
             }
             case 1 -> {
                 List<Tracker.Event> hist = Tracker.myHistory();
-                if (hist.isEmpty()) g.drawString(this.font, "§7No kills/deaths yet.", x, y, 0xFFFFFFFF, true);
+                if (hist.isEmpty()) g.text(this.font, "§7No kills/deaths yet.", x, y, 0xFFFFFFFF, true);
                 for (int i = 0; i < Math.min(12, hist.size()); i++) {
                     Tracker.Event e = hist.get(i);
                     boolean mineKill = Tracker.isMine(e.killer.toLowerCase(Locale.ROOT));
@@ -69,19 +69,19 @@ public final class KdrScreen extends Screen {
                             mineKill ? "§a[KILL]" : "§c[DEATH]",
                             (mineKill ? "§a" : "§f") + e.killer,
                             mineKill ? "§f" : "§c", e.victim);
-                    g.drawString(this.font, line, x, y, 0xFFFFFFFF, true);
+                    g.text(this.font, line, x, y, 0xFFFFFFFF, true);
                     y += 11;
                 }
             }
             default -> {
                 Tracker.Stat best = Tracker.bestKdr();
                 if (best == null) {
-                    g.drawString(this.font, "§7Nobody has " + Tracker.BEST_KDR_MIN_KILLS + "+ kills yet.", x, y, 0xFFFFFFFF, true);
+                    g.text(this.font, "§7Nobody has " + Tracker.BEST_KDR_MIN_KILLS + "+ kills yet.", x, y, 0xFFFFFFFF, true);
                 } else {
-                    g.drawString(this.font, "§bBest KDR in your clan:", x, y, 0xFFFFFFFF, true);
-                    g.drawString(this.font, String.format(Locale.ROOT, "§f%s  §a%d§7/§c%d  §7- §e%.2f kdr",
+                    g.text(this.font, "§bBest KDR in your clan:", x, y, 0xFFFFFFFF, true);
+                    g.text(this.font, String.format(Locale.ROOT, "§f%s  §a%d§7/§c%d  §7- §e%.2f kdr",
                             best.name, best.kills, best.deaths, best.kdr()), x, y + 14, 0xFFFFFFFF, true);
-                    g.drawString(this.font, "§8(min. " + Tracker.BEST_KDR_MIN_KILLS + " kills to qualify)", x, y + 28, 0xFFFFFFFF, true);
+                    g.text(this.font, "§8(min. " + Tracker.BEST_KDR_MIN_KILLS + " kills to qualify)", x, y + 28, 0xFFFFFFFF, true);
                 }
             }
         }

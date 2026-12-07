@@ -3,7 +3,7 @@ package dev.kdrtracker;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,10 +19,9 @@ public final class Hud {
         return String.format(Locale.ROOT, "§etop%d §f%s §a%d§7/§c%d §7- §e%.2f kdr", rank, s.name, s.kills, s.deaths, s.kdr());
     }
 
-    public static void render(GuiGraphics g, DeltaTracker delta) {
+    public static void render(GuiGraphicsExtractor g, DeltaTracker delta) {
         if (!Tracker.active || !Tracker.hudVisible) return;
         Minecraft mc = Minecraft.getInstance();
-        if (mc.options.hideGui) return;
         Font font = mc.font;
 
         List<Tracker.Stat> rows = Tracker.myRows();
@@ -45,6 +44,6 @@ public final class Hud {
         int x = 6, y = 40, h = lines.size() * 10;
         g.fill(x - 3, y - 3, x + w + 3, y + h + 1, 0x90000000);
         int yy = y;
-        for (String l : lines) { g.drawString(font, l, x, yy, 0xFFFFFFFF, true); yy += 10; }
+        for (String l : lines) { g.text(font, l, x, yy, 0xFFFFFFFF, true); yy += 10; }
     }
 }

@@ -124,7 +124,7 @@ public final class Tracker {
     public static void tick(Minecraft mc) {
         if (openGuiNextTick && mc.player != null) {
             openGuiNextTick = false;
-            mc.setScreen(new KdrScreen());
+            mc.setScreenAndShow(new KdrScreen());
         }
         if (mc.player == null || !active) return;
         long now = System.currentTimeMillis();
